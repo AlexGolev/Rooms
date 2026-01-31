@@ -1,0 +1,61 @@
+services:
+  langchain:
+    container_name: langchain
+    # depends_on:
+    #   ollama:
+    #     condition: service_healthy
+    #     restart: true
+    build:
+      context: .
+    ports:
+      - 8000:8000
+
+  # kobold:
+  #   container_name: koboldcpp
+  #   image: koboldai/koboldcpp:latest
+  #   deploy:
+  #     resources:
+  #       reservations:
+  #         devices:
+  #         - driver: nvidia
+  #           device_ids: ['0']
+  #           capabilities: [gpu]
+  #   healthcheck:
+  #     test: ["CMD", "curl", "-f", "http://localhost:5001/api/v1/model"]
+  #     interval: 30s
+  #     timeout: 10s
+  #     retries: 10
+  #     start_period: 60s
+  #   environment:
+  #     - KCPP_DONT_UPDATE=true
+  #     - KCPP_DONT_TUNNEL=true
+  #     # - KCPP_ARGS=--model /models/RpR-v4-Fast-30B-A3B.i1-Q6_K.gguf --gpulayers 16 --multiuser 20
+  #     #- KCPP_ARGS=--model /models/Qwen3-30B-A3B-Q4_K_M.gguf --autofit --multiuser 20 --usecuda
+  #     #- KCPP_ARGS=--help
+  #     - KCPP_ARGS=--model /models/L3.3-70B-Magnum-Diamond-Q4_K_S.gguf --autofit --multiuser 20 --usecuda #fuck it we ball
+  #     #- KCPP_ARGS=--model /models/LLaMA2-13B-Tiefighter.Q4_K_S.gguf --autofit --multiuser 20 --usecuda
+  #     #- KCPP_ARGS=--model /models/MS3.2-24B-Magnum-Diamond-Q4_K_M.gguf --autofit --multiuser 20 --usecuda
+  #   volumes:
+  #     - ./kcpp:/workspace/:rw
+  #     - d:\LLM\Models:/models/:ro
+  #   ports:
+  #     - 5001:5001
+
+  # ollama:
+  #   image: ollama/ollama:latest
+  #   container_name: ollama
+  #   volumes:
+  #     - ./ollama:/root/.ollama:rw
+  #   ports:
+  #     - 11434:11434
+  #   environment:
+  #     #OLLAMA_DEBUG: 1
+  #     OLLAMA_KEEP_ALIVE: -1
+  #   # healthcheck:
+  #   #   test: ["CMD", "ollama", "list"]
+  #   #   interval: 60s
+  #   #   timeout: 5s
+  #   #   retries: 10
+  #   #   start_period: 10s
+  #   runtime: nvidia
+
